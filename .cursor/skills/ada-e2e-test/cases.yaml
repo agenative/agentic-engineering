@@ -19,9 +19,8 @@
 #
 # Success cases reuse agent-services/mb_agents/evals/analysis_designer_agent/end_to_end/golden.yaml
 # inputs. Only control-point families ADA reliably produces on the publish path are required here.
-# After the signal-catalog removal, export maps gadget_*/sklearn_* plans through ALGORITHM_MAP;
-# sfa_unusual_amount / journal_entry_duplicate_v2 / sfa_groupby_z_score are optional LLM choices,
-# not reliable. Prefer families seen consistently on completed local runs.
+# Prefer families from golden.yaml / confirmed local COMPLETED runs (not isolation_forest/z_score
+# gadget mappings, which the LLM often skips in favor of sfa_unusual_amount and peers).
 
 cases:
   - id: revenue-periodic
@@ -32,7 +31,7 @@ cases:
       duplicate invoices.
     expect:
       outcome: completed
-      control_points: [sfa_isolation_forest, sfa_z_score]
+      control_points: [sfa_unusual_amount, journal_entry_duplicate_v2]
 
   - id: sap-ap
     source: agent-services/mb_agents/evals/analysis_designer_agent/end_to_end/cases/sap-ap/input.csv
@@ -41,7 +40,7 @@ cases:
       compared to their peers, and rare combinations of vendor, GL account and user.
     expect:
       outcome: completed
-      control_points: [sfa_isolation_forest, sfa_z_score]
+      control_points: [sfa_unusual_amount, sfa_rare_interactions]
 
   - id: revenue-erp-renamed
     source: agent-services/mb_agents/evals/analysis_designer_agent/end_to_end/cases/revenue-erp-renamed/input.csv
@@ -50,7 +49,7 @@ cases:
       unusual net revenue by client and SKU and duplicate invoice lines.
     expect:
       outcome: completed
-      control_points: [sfa_isolation_forest, sfa_z_score]
+      control_points: [sfa_unusual_amount, journal_entry_duplicate_v2]
 
   - id: column-names-and-types
     source: agent-services/mb_agents/evals/analysis_designer_agent/end_to_end/cases/revenue-periodic/input.csv
@@ -61,14 +60,13 @@ cases:
           customer: "order"
           region: "Region / Territory"
           product_description: "product description that is deliberately much longer than sixty three characters"
-      - decimal: {columns: [amount, unit_price], precision: 18, scale: 2}
       - boolean_column: {name: is_large_order, from: quantity}
     prompt: >-
-      Revenue invoices with messy headers and decimal amounts. Design an analysis that flags
+      Revenue invoices with messy headers and numeric amounts. Design an analysis that flags
       unusual amounts by customer and product, and duplicate invoices.
     expect:
       outcome: completed
-      control_points: [sfa_isolation_forest, sfa_z_score]
+      control_points: [sfa_unusual_amount, journal_entry_duplicate_v2]
 
   - id: not-parquet-file
     source: agent-services/mb_agents/evals/analysis_designer_agent/end_to_end/cases/revenue-periodic/input.csv

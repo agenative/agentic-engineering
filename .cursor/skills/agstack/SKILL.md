@@ -1,6 +1,6 @@
 ---
 name: agstack
-description: Orchestrate Cursor agent work through reusable playbooks, native TODO tracking, sequential execution, and verification. Use when asked to run AgStack or its smoke-test playbook.
+description: Orchestrate Cursor agent work through reusable playbooks, native TODO tracking, sequential execution, and verification. Use when asked to run AgStack, its smoke-test playbook, a SonarCloud / SonarQube quality-gate failure, or write-tech-doc.
 ---
 
 # AgStack Orchestrator
@@ -20,6 +20,15 @@ Only use a playbook that exists; report an unknown playbook instead of inventing
 - **Remove feature.** Scope, grill, test, and remove a
   feature described in a Jira ticket. File: `playbooks/remove-feature.md`.
 - **troubleshoot-local-setup.** Troubleshoot agent-services or any agents having local startup issue. File: `playbooks/troubleshoot-local-setup.md`.
+- **Troubleshoot Sonar.** Collect SonarCloud quality-gate failures from a
+  failed CircleCI/PR scan, fix the annotated issues, and re-verify via local
+  rescan or PR CI. File: `playbooks/troubleshoot-sonar.md`.
+- **Learn PR.** Extract and evaluate reusable engineering knowledge
+  from historical GitHub PR reviews and corrective commits.
+  Incrementally update the Markdown knowledge base.
+  File: `playbooks/learn-pr.md`.
+- **Plan knowledge enforcement.** Evaluate learned engineering knowledge, identify existing safeguards, select enforcement mechanisms (deterministic checks > reviewer harness > AGENTS.md/rules), and produce a scoped implementation plan without changing code. File: playbooks/plan-knowledge-enforcement.md.
+- **Write tech doc.** Decide doc scope and abstraction level, then write a short design document with block/sequence diagrams as needed. System/module design only; no coding walkthroughs. File: `playbooks/write-tech-doc.md`.
 
 ## Routing rules
 

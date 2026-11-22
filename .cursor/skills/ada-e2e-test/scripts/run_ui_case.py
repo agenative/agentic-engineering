@@ -132,17 +132,27 @@ def picker_error(page: Page) -> str | None:
 
 
 def drive(page: Page, run: Run, upload: Path, prompt: str, timeout_s: float) -> dict[str, Any]:
-    """Attach, prompt, send, and follow the session. Returns the outcome fields of result.json."""
+    """Attach, prompt, send, and follow the session. Returns the outcome fields of result.json.
+
+    New-chat flow uses AdaSetupDialog (file picker + build context + Analyze and Build).
+    The bottom PromptBox is for follow-up chat after COMPLETED and stays disabled until then.
+    """
     page.get_by_test_id("analysis-designer-agent-page").wait_for(timeout=60_000)
     run.shot("page_loaded")
 
-    picker = page.get_by_test_id("analysis-designer-agent-file-picker")
+    setup = page.get_by_test_id("analysis-designer-agent-setup-dialog")
+    if not setup.is_visible():
+        page.get_by_role("button", name=re.compile(r"new chat", re.I)).click()
+        setup.wait_for(state="visible", timeout=30_000)
+    run.event("setup_dialog_open")
+
+    picker = setup.get_by_test_id("analysis-designer-agent-file-picker")
     picker.locator("input[type=file]").set_input_files(str(upload))
     run.event("file_attached", file=upload.name)
 
-    prompt_box = page.get_by_test_id("analysis-designer-agent-prompt-box")
-    prompt_box.locator("textarea").fill(prompt)
-    send = prompt_box.get_by_role("button", name="Send", exact=True)
+    context = setup.locator("#analysis-designer-agent-build-context")
+    context.fill(prompt)
+    submit = setup.get_by_role("button", name=re.compile(r"analyze and build", re.I))
 
     upload_deadline = time.monotonic() + 300
     while time.monotonic() < upload_deadline:
@@ -151,7 +161,7 @@ def drive(page: Page, run: Run, upload: Path, prompt: str, timeout_s: float) -> 
             run.shot("file_picker_error")
             run.event("ui_error", message=error)
             return {"ui_state": "UI_ERROR", "ui_error": error, "session_id": None}
-        if send.is_enabled():
+        if submit.is_enabled():
             break
         page.wait_for_timeout(500)
     else:
@@ -161,7 +171,7 @@ def drive(page: Page, run: Run, upload: Path, prompt: str, timeout_s: float) -> 
     run.shot("ready_to_send")
     try:
         with page.expect_response(lambda r: "/config_tool_agent/start" in r.url, timeout=120_000) as info:
-            send.click()
+            submit.click()
         start = info.value
     except PlaywrightTimeout:
         run.shot("start_timeout")
