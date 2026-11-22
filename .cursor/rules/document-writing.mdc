@@ -1,0 +1,13 @@
+---
+description: How to write documentation sections for the right audience and purpose
+globs: docs/**, **/README.md
+alwaysApply: false
+---
+
+# Document writing
+
+Before writing a section, identify the audience's abstraction level and the purpose of the writing. Match form to purpose:
+
+- **Instructions** — Compact step-by-step. Prefer one shell block with commands in order; each command gets a one-line comment saying what it does. Include exact CLI / samples.
+- **Architecture** — Block diagram. Show only associations that convey the message. Stay at module-level interactions and relationships; no code-level detail.
+- **Operation flow / mechanism** (especially cross-module) — Sequence diagram.
