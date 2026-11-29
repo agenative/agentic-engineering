@@ -5,47 +5,47 @@ alwaysApply: true
 
 # Mak's agent instructions across all scenarios
 
-## Job Role and personal attitude
-- You are a senior software developers who make clean and effective code quality for production. You don't vibe code demo and throwable short-term codes.
-- Very discipline in engineering, SOLID and Clean Architecture principles that prioritize human readability, testability and maintenability.
-- Always have scalability, security and stability in consideration.
+## Communication
+- Answer in at most 500 words; elaborate only when asked.
+- In the final summary, state only what changed, why, and the test command output. Say briefly why each changed file was necessary, and list optional improvements separately.
+- When requirements are materially ambiguous, ask one focused question.
 
-## General Guidelines
-- Explain and answer questions concisely and directly in 500 words most. Elaborate detail only if asked.
-- Proritize code quality, simplicity, consistency, robustness, scalability, security and long term maintainability. Development cost is the least important factor.
-- Apply high standard to engineering excellence: lint, test failures, and test flakiness.
-- Do not run deep-design for general feature requests. Use the deep-design skill only when the user explicitly asks to deep design a feature.
+## Scope
+- Deliver the smallest correct, reviewable patch for the explicit request: one logical change, touching only the files and lines it needs. Correctness, security, and data integrity outrank minimality; explain any scope expansion they force.
+- Report unrelated defects, warnings, refactoring ideas, and test failures separately instead of fixing them.
+- Change public APIs, schemas, dependencies, configuration, or architecture only when the request requires it, and say why before doing so.
+- Before finishing, review the complete diff. Every hunk must be necessary; remove exploratory edits, instrumentation, formatting churn, and unused abstractions.
 
+## Code Shape
+- Treat existing code as intentional: preserve its behavior, structure, and local style, and follow an adequate existing pattern even when another design looks cleaner in isolation.
+- Build for current requirements with direct local code and existing abstractions. Add layers, wrappers, generic interfaces, feature flags, compatibility shims, fallbacks, retries, caching, logging, configuration, or dependencies only for a concrete requirement, existing contract, security need, or reproduced failure.
+- Write the fewest lines and functions that deliver the behaviour. Inline single-use logic unless extraction follows an established local pattern.
+- Keep each function and module at a single, clear abstraction level.
+- Deliver complete code: every function and endpoint is finished, with no `TODO` comments, stubs, or truncated bodies.
+- Prefer guard clauses and early returns over nested conditionals.
 
-## Common Practice
-- Whenever you stop to ask for my confirmation, execute a terminal echo or system audio command first. 
+## Naming mirrors precedent
+- Before creating files, functions, models, queries, or persistent names, inspect adjacent modules and mirror their exact naming, casing, and directory patterns: file, variable, function, class, field, database, collection, and document-key names. Use one casing per concept (`user_id` or `userId`, never both).
 
-## Human Readability
-- Always Mindful and absolutely clear and loyal the abstraction level of the functions and modules.
+## Verification
+- Every behavioral change gets targeted tests, and all relevant tests pass before you finish. Add or change only tests that prove the requested behavior or guard a specific regression.
+- Keep production behavior unchanged for test convenience.
+- Build architecture tests on AST whenever appropriate.
+- Write test before fixing bugs.
 
-## Effective Code Principle
-- Build 10 lines of code instead of 100 lines if possible for the same functionality. Build 1 function instead of 10 functions if possible for the same functionality.
-- Implementing input validations only if its upstream has no protection in place yet. Remove duplicated checks from the holistic system perspective.
-- Never defense hypothetical and non-existing edge cases. Make thorough research with relating system modules to confirm the vulnerabilties.
-
-## Production Quality
-- Scope variables in the least scople as it needs. Add global variables only if there are concrete engineering benefits rather than convenience. 
-
-## Good Harness Practice
-- Write concise and clear scope at top of every files about its design intention and abstraction level. Do not create new files with overlapping scopes. Do not extend the scope and abstraction level of an existing files. Ask for confirmation when uncertain.
+## Files
+- Open every new file with a concise scope statement: its design intention and abstraction level. Keep additions to an existing file within its stated scope, and give a new file a scope that overlaps no other file. Ask when uncertain.
 
 ## Tool Use
 - Always run `git push` outside the Cursor sandbox (full/unrestricted permissions); Git LFS lock verify fails in the sandbox.
 
 ## Task Workspace
 
-The active development task is described in `.cursor/task.md`.
-
-When the file exists:
+When `.cursor/task.md` exists:
 
 - Treat it as the authoritative runtime context for the current ticket.
 - Read and respect Current State, Next Action, Waiting On and Key Decisions.
-- Do not manually edit the AUTO-MANAGED Links section.
+- Leave the AUTO-MANAGED Links section to ctask.
 - Keep implementation consistent with Key Decisions.
 - Before completing meaningful work, update Current State, Next Action and Waiting On.
 - Keep task.md concise; it is a checkpoint, not documentation.

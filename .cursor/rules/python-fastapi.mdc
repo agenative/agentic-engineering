@@ -1,0 +1,18 @@
+---
+description: Anti-slop engineering standards for FastAPI, MongoDB, Pydantic, and Pytest.
+globs: **/*.py
+alwaysApply: false
+---
+
+# Python & FastAPI Engineering Harness
+
+## 1. Pydantic Boundaries
+* Define explicit Pydantic v2 models (`BaseModel`) for request payloads, response schemas, and MongoDB document validation instead of passing untyped `dict` objects between layers.
+
+## 2. FastAPI & Async Discipline
+* **Consistent Execution Model:** Match the existing route and database driver pattern (`async def` with `AsyncIOMotorClient` / `pymongo.AsyncMongoClient`, or synchronous `def` with standard `pymongo`). Never block the event loop with synchronous I/O inside `async def` endpoints.
+* **Explicit Dependencies & Errors:** Use FastAPI `Depends()` for shared auth/DB injection and raise `HTTPException` with explicit status codes rather than catching generic `Exception` blocks.
+* **Typing:** Annotate all function arguments and return types with Python 3.11+ syntax (`list[str]`, `dict[str, Any]`, `T | None`).
+
+## 3. Pytest
+* Run tests via `uv run pytest <test_file>` (or `poetry run pytest <test_file>`).

@@ -1,0 +1,18 @@
+---
+description: Personal agent-services conventions for the MindBridge monorepo (scope, exception handling, naming). Symlinked into monorepo/.cursor/rules; git-excluded there.
+alwaysApply: true
+---
+
+# agent-services conventions
+
+## Scope
+Work stays in `agent-services/` and its deployment files: `packaging/ai-auditor/sub-charts/agent-services/`, `docker/agent-services.yml`, `docker/scripts/generate_config.d/13-agent-services.sh`.
+When a change needs any other project, stop and name the file and the reason before editing it.
+
+## Exceptions
+Catch the narrowest exception type the callee actually raises; read its source to find it. Let everything else propagate.
+`except Exception`, `except BaseException`, `noqa: BLE001`, and `NOSONAR` on a handler need my approval in this chat. Existing broad handlers are legacy, not precedent.
+
+## Naming mirrors precedent
+Before naming anything persistent or public (Mongo collection or field, settings key, env var, endpoint, Collider workflow), find three existing siblings of the same kind, copy their format, and cite them in your reply.
+Mongo collections are snake_case plural nouns (e.g. `analysis_designer_agent_sessions`, `population_tags`); schema changes go through `db-financial-audit/migrations_v2/NNNN_AIA-XXXXX_<desc>.ts`.
