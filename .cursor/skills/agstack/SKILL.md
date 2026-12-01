@@ -1,6 +1,6 @@
 ---
 name: agstack
-description: Orchestrate Cursor agent work through reusable playbooks, native TODO tracking, sequential execution, and verification. Use when asked to run AgStack, its smoke-test playbook, a SonarCloud / SonarQube quality-gate failure, write-tech-doc, or review an agent-services branch.
+description: Orchestrate Cursor agent work through reusable playbooks, native TODO tracking, sequential execution, and verification. Use when asked to run AgStack, its smoke-test playbook, a SonarCloud / SonarQube quality-gate failure, write-tech-doc, write-developer-readme, review an agent-services branch, or run an ADA load test (local or AKS).
 ---
 
 # AgStack Orchestrator
@@ -29,10 +29,19 @@ Only use a playbook that exists; report an unknown playbook instead of inventing
   File: `playbooks/learn-pr.md`.
 - **Plan knowledge enforcement.** Evaluate learned engineering knowledge, identify existing safeguards, select enforcement mechanisms (deterministic checks > reviewer harness > AGENTS.md/rules), and produce a scoped implementation plan without changing code. File: playbooks/plan-knowledge-enforcement.md.
 - **Write tech doc.** Decide doc scope and abstraction level, then write a short design document with block/sequence diagrams as needed. System/module design only; no coding walkthroughs. File: `playbooks/write-tech-doc.md`.
+- **Write developer README.** Write a usage README for an experienced developer: what it offers, prerequisites, copy-paste run, how to read and trust results. Config detail goes in the config template. File: `playbooks/write-developer-readme.md`.
 - **Review agent-services.** Review an agent-services branch against human
   reviewer commands mined from merged PRs (pragmatic, config/naming, Collider,
   JWT/checkpoints, tests). Rubrics under `playbooks/review-agent-services/`.
   File: `playbooks/review-agent-services.md`.
+- **Load ADA local.** Confirm load expectation, prepare/fix local stack
+  preflight with the user, formulate suite YAML, run `make load-test` against
+  localtest. File: `playbooks/load-ada-local.md`.
+- **Load ADA AKS.** Confirm load expectation and target host, check
+  `MB_*` in `agent-services.env`, validate with auth single-call (escalate to
+  env confirm / password-reset guidance on failure), then timed
+  `make load-test` against a deployed AKS env (no local stack). File:
+  `playbooks/load-ada-aks.md`.
 
 ## Routing rules
 
